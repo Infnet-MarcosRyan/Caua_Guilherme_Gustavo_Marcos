@@ -32,10 +32,12 @@ A fonte, as principais características e o motivo da escolha do dataset estão 
 │       └── zap.yml                      # CI: scan passivo automatizado com OWASP ZAP
 ├── agent/
 │   ├── __init__.py
-│   ├── support_agent.py                 # Agente OpenAI Agents SDK + Groq/LLM + tool /classify
+│   ├── support_agent.py                 # Agente OpenAI Agents SDK + Groq/LLM + tools /classify e /predict/{id}
 │   ├── demo_3_turns.py                  # Demonstração de conversa com 3 turnos (Runner.run)
 │   ├── conversa_3_turnos.md             # Transcrição documentada da conversa de 3 turnos
-│   ├── requirements.txt                 # Dependências do agente (openai-agents, httpx)
+│   ├── demo_memoria.py                  # Agente com SQLiteSession e memória persistente entre sessões
+│   ├── conversa_memoria.md              # Transcrição da demonstração de memória entre sessões
+│   ├── requirements.txt                 # Dependências do agente (openai-agents, httpx, requests)
 │   ├── .env.example                     # Modelo de variáveis de ambiente (GROQ_API_KEY, API)
 │   ├── README.md                        # Documentação e guia de execução do agente
 │   └── tests/
@@ -86,7 +88,7 @@ A fonte, as principais características e o motivo da escolha do dataset estão 
 ├── zap/
 │   ├── zap_report.html                  # relatório HTML da auditoria OWASP ZAP
 │   ├── zap_report.json                  # relatório JSON estruturado do ZAP
-│   └── scan_passivo_zap_TP3.md          # documentação analítica dos findings do ZAP
+│   └── scan_passivo_zap.md              # documentação analítica dos findings do ZAP
 ├── .gitignore
 └── README.md
 ```
@@ -156,6 +158,7 @@ Consulte as instruções completas em [`agent/README.md`](agent/README.md). A pa
 
 ```bash
 python -m agent.demo_3_turns
+python -m agent.demo_memoria
 ```
 
 ### Auditoria de Segurança com OWASP ZAP
@@ -171,7 +174,7 @@ docker run --rm --network host \
   -S -I -r zap_report.html -J zap_report.json
 ```
 
-O relatório consolidado com **zero findings Medium ou High** e a análise detalhada de mitigações estão disponíveis em [`zap/scan_passivo_zap_TP3.md`](zap/scan_passivo_zap_TP3.md).
+O relatório consolidado com **zero findings Medium ou High** e a análise detalhada de mitigações estão disponíveis em [`zap/scan_passivo_zap.md`](zap/scan_passivo_zap.md).
 
 ### Planejamento da Próxima Etapa (TP4/TP5)
 

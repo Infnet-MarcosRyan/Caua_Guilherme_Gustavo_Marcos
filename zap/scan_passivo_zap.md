@@ -101,3 +101,25 @@ A documentação interativa em `/docs` foi auditada para garantir total clareza 
 Os relatórios gerados pela ferramenta foram consolidados no diretório `zap/` do repositório:
 - [`zap/zap_report.html`](file:///home/ryanslx/code/Caua_Guilherme_Gustavo_Marcos/zap/zap_report.html): relatório interativo completo gerado pelo OWASP ZAP.
 - [`zap/zap_report.json`](file:///home/ryanslx/code/Caua_Guilherme_Gustavo_Marcos/zap/zap_report.json): relatório estruturado em formato JSON para ingestão automatizada em pipelines de CI/CD.
+
+---
+
+## 6. Auditoria Passiva de Rotas Autenticadas (Complementação TP2 — Q7)
+
+Para comprovar a inspeção passiva das respostas bem-sucedidas (`200 OK`) das rotas protegidas por JWT — e não apenas respostas `401 Unauthorized` — o scan com `zaproxy/zap-stable` foi reexecutado injetando o cabeçalho `Authorization: Bearer <REDACTED>` via regra `replacer` do ZAP:
+
+```bash
+docker run --rm --network host \
+  -v "$PWD/zap:/zap/wrk:rw" \
+  zaproxy/zap-stable:latest zap-api-scan.py \
+  -t http://127.0.0.1:8000/openapi.json \
+  -f openapi \
+  -J zap_report.json \
+  -r zap_report.html \
+  -z "-config replacer.full_list(0).description=auth -config replacer.full_list(0).enabled=true -config replacer.full_list(0).matchtype=REQ_HEADER -config replacer.full_list(0).matchstr=Authorization -config replacer.full_list(0).regex=false -config replacer.full_list(0).replacement=\"Bearer <REDACTED>\""
+```
+
+### Resultado da Reexecução Autenticada
+- **Rotas protegidas validadas com `200 OK` antes/durante o scan:** `GET /predict/1`, `GET /predict`, `POST /classify` (9 URLs importadas do `/openapi.json`, 38 URLs totais auditadas).
+- **Sumário ZAP:** `119/119 PASS`, `0 WARN`, `0 FAIL`.
+- **Alertas registrados em `zap_report.json`:** apenas **3 alertas `Informational`** (`A Client Error response code was returned by the server`, `Authentication Request Identified` e `Non-Storable Content` nas respostas autenticadas) e **0 alertas High, Medium ou Low**.
