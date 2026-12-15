@@ -1,5 +1,4 @@
 import os
-import sys
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -36,6 +35,8 @@ def create_app(is_production: bool | None = None) -> FastAPI:
     env_origins = os.getenv("ALLOWED_ORIGINS")
     if env_origins:
         allowed_origins = [o.strip() for o in env_origins.split(",") if o.strip()]
+        if any("*" in origin for origin in allowed_origins):
+            raise ValueError("ALLOWED_ORIGINS não pode conter wildcard '*'.")
     else:
         allowed_origins = DEFAULT_ALLOWED_ORIGINS
 

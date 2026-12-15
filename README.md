@@ -88,7 +88,7 @@ A fonte, as principais características e o motivo da escolha do dataset estão 
 ├── zap/
 │   ├── zap_report.html                  # relatório HTML da auditoria OWASP ZAP
 │   ├── zap_report.json                  # relatório JSON estruturado do ZAP
-│   └── scan_passivo_zap_TP3.md          # documentação analítica dos findings do ZAP
+│   └── scan_passivo_zap.md              # documentação analítica dos findings do ZAP
 ├── .gitignore
 └── README.md
 ```
@@ -174,7 +174,7 @@ docker run --rm --network host \
   -S -I -r zap_report.html -J zap_report.json
 ```
 
-O relatório consolidado com **zero findings Medium ou High** e a análise detalhada de mitigações estão disponíveis em [`zap/scan_passivo_zap_TP3.md`](zap/scan_passivo_zap_TP3.md).
+O relatório consolidado com **zero findings Medium ou High** e a análise detalhada de mitigações estão disponíveis em [`zap/scan_passivo_zap.md`](zap/scan_passivo_zap.md).
 
 ### Planejamento da Próxima Etapa (TP4/TP5)
 

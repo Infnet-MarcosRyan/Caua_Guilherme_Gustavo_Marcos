@@ -226,3 +226,13 @@ def test_docs_desabilitado_em_producao():
     prod_client = TestClient(create_app(is_production=True))
     assert prod_client.get("/docs").status_code == 404
     assert prod_client.get("/openapi.json").status_code == 404
+
+
+def test_allowed_origins_rejeita_wildcard(monkeypatch):
+    import pytest
+    from main import create_app
+
+    for bad_origins in ["*", "https://example.com,*"]:
+        monkeypatch.setenv("ALLOWED_ORIGINS", bad_origins)
+        with pytest.raises(ValueError, match="wildcard"):
+            create_app()
